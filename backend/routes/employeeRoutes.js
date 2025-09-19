@@ -1,0 +1,10 @@
+import express from "express";
+import { listEmployees, createEmployee, updateEmployee, deleteEmployee } from "../controllers/employeeController.js";
+import { authMiddleware } from "../middleware/authMiddleware.js";
+import isAdmin from "../middleware/isAdmin.js";
+const router = express.Router();
+router.get("/", authMiddleware, isAdmin, listEmployees);
+router.post("/", authMiddleware, isAdmin, createEmployee);
+router.put("/:id", authMiddleware, isAdmin, updateEmployee);
+router.delete("/:id", authMiddleware, isAdmin, deleteEmployee);
+export default router;
